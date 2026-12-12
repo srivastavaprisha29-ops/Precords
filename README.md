@@ -26,3 +26,6 @@ Record titles, palette, glitter intensity and custom artwork persist in browser 
 
 ## Paperback Records baseline
 Search Open Library by title or author, select a book, rank five moods using subject-keyword matches or manually override the mood, and discover three music styles through YouTube Music search links. Save up to 50 literary records locally and transfer book titles into Record Studio. This is a deterministic metadata-based recommendation baseline, not a trained AI model or track-level playlist generator. External API availability, browser compatibility and end-to-end behavior remain unverified.
+
+## Track playlists and navigation
+The Player, Studio, Paperback and Collection tabs separate the main experiences. Paperback can request up to nine tracks from the iTunes US catalogue using mood-based queries, deduplication and a two-track-per-artist limit. Generated track metadata can be saved in local storage (up to 50 playlists), reopened and removed. Saved tracks link to YouTube Music search; they are not downloaded audio or provider-native playlists. CI syntax and element-ID checks are configured; browser and external API verification remain pending.
