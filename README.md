@@ -23,3 +23,6 @@ Real audio playback, queue navigation, seeking, error handling, keyboard access,
 
 ## Studio and online playback
 Record titles, palette, glitter intensity and custom artwork persist in browser local storage. The listening room currently supports local audio. Music search opens YouTube Music externally; supported HTTPS YouTube video links can be embedded using the privacy-enhanced player. Embedded playback uses provider controls and may be unavailable for restricted videos. Local playback closes the embed to avoid overlapping audio. No direct catalog API or synchronized online vinyl animation is implemented. Browser and deployment validation remain pending.
+
+## Paperback Records baseline
+Search Open Library by title or author, select a book, rank five moods using subject-keyword matches or manually override the mood, and discover three music styles through YouTube Music search links. Save up to 50 literary records locally and transfer book titles into Record Studio. This is a deterministic metadata-based recommendation baseline, not a trained AI model or track-level playlist generator. External API availability, browser compatibility and end-to-end behavior remain unverified.
