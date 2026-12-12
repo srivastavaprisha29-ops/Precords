@@ -71,6 +71,20 @@ jobs:
             await page.waitForFunction(()=>document.querySelector('#libraryStatus').textContent.includes('saved'));
             await page.reload();
             await page.waitForFunction(()=>document.querySelector('#track').textContent==='Choose your first record');
+            await page.route('https://openlibrary.org/search.json?**',route=>route.fulfill({json:{docs:[{key:'/works/test',title:'Test Fantasy',author_name:['Test Author'],subject:['fantasy','magic']}]}}));
+            await page.route('https://itunes.apple.com/search?**',route=>route.fulfill({json:{results:[{trackId:1,trackName:'Test Song',artistName:'Test Artist'}]}}));
+            await page.locator('[data-tab="books"]').click();
+            await page.locator('#bookQuery').fill('Test Fantasy');
+            await page.locator('#findBook').click();
+            await page.getByRole('button',{name:'Test Fantasy — Test Author'}).click();
+            await page.getByRole('button',{name:'Find actual tracks'}).click();
+            await page.getByRole('button',{name:'Save this track playlist'}).click();
+            await page.locator('[data-tab="collection"]').click();
+            await page.locator('#savedPlaylists summary').click();
+            assert.equal(await page.getByRole('button',{name:'Test Song — Test Artist'}).isVisible(),true);
+            await page.reload();
+            await page.locator('[data-tab="collection"]').click();
+            assert.match(await page.locator('#savedPlaylists').innerText(),/Test Fantasy/);
             assert.deepEqual(errors,[]);
           } finally {await browser.close()}
           JS
