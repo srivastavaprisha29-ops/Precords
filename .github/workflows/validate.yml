@@ -1,0 +1,29 @@
+name: Validate PRecords
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check embedded JavaScript
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const html=fs.readFileSync('index.html','utf8'); const scripts=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)]; if(!scripts.length) throw Error('Missing script'); scripts.forEach((s,i)=>fs.writeFileSync('/tmp/precords-'+i+'.js',s[1]));"
+          for script in /tmp/precords-*.js; do node --check "$script"; done
+      - name: Check unique element IDs
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          class Check(HTMLParser):
+              ids=set()
+              def handle_starttag(self,tag,attrs):
+                  value=dict(attrs).get('id')
+                  if value:
+                      assert value not in self.ids, f'Duplicate ID: {value}'
+                      self.ids.add(value)
+          p=Check()
+          p.feed(open('index.html').read())
+          assert {'audio','disc','play','bookQuery','soundtrack'} <= p.ids
+          PY
