@@ -20,3 +20,6 @@ Local audio queue, playback controls, seek, volume, animated record and tonearm,
 
 ## Acceptance
 Real audio playback, queue navigation, seeking, error handling, keyboard access, reduced motion, mobile layout and verified deployment. External music playback is subject to provider restrictions. Book soundtrack generation and persistence are not implemented yet.
+
+## Studio and online playback
+Record titles, palette, glitter intensity and custom artwork persist in browser local storage. The listening room currently supports local audio. Music search opens YouTube Music externally; supported HTTPS YouTube video links can be embedded using the privacy-enhanced player. Embedded playback uses provider controls and may be unavailable for restricted videos. Local playback closes the embed to avoid overlapping audio. No direct catalog API or synchronized online vinyl animation is implemented. Browser and deployment validation remain pending.
