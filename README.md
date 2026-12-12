@@ -1,0 +1,22 @@
+# PRecords
+
+Life sounds better on vinyl.
+
+An independent digital vinyl player and book-inspired soundtrack platform with pink, blue, glitter and holographic visual design.
+
+## Run
+Open index.html in a modern browser or serve the repository using a static HTTP server. Import audio files you have permission to play. No uploads or API keys are needed for local playback.
+
+## Current implementation
+Local audio queue, playback controls, seek, volume, animated record and tonearm, Web Audio spectrum, three record palettes and responsive layout. Queue is session-only. Browser behavior has not yet been verified.
+
+## Roadmap
+1. Verify local playback and mobile layout; add automated regression checks.
+2. Interactive record studio: glitter materials, custom sleeves, persistent collections and accessible controls.
+3. Independent music discovery and supported YouTube embeds; no unofficial streaming or extraction.
+4. Paperback Records: book metadata, spoiler-aware mood profiles, explainable soundtrack ranking.
+5. Listening room, audio-reactive graphics, performance and accessibility validation.
+6. Production deployment and release after acceptance tests.
+
+## Acceptance
+Real audio playback, queue navigation, seeking, error handling, keyboard access, reduced motion, mobile layout and verified deployment. External music playback is subject to provider restrictions. Book soundtrack generation and persistence are not implemented yet.
