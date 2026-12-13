@@ -85,6 +85,12 @@ jobs:
             await page.reload();
             await page.locator('[data-tab="collection"]').click();
             assert.match(await page.locator('#savedPlaylists').innerText(),/Test Fantasy/);
+            await page.locator('[data-tab="player"]').click();
+            await page.locator('#musicSearch').fill('Test Artist');
+            await page.locator('#browseMusic').click();
+            await page.locator('#catalogResults').getByRole('heading',{name:'Test Song'}).waitFor();
+            assert.equal(await page.locator('#catalogResults article').count(),1);
+            assert.equal(await page.locator('#catalogResults').getByRole('button',{name:'Find full track'}).count(),1);
             assert.deepEqual(errors,[]);
           } finally {await browser.close()}
           JS
