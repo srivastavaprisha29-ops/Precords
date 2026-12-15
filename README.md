@@ -29,3 +29,6 @@ Search Open Library by title or author, select a book, rank five moods using sub
 
 ## Track playlists and navigation
 The Player, Studio, Paperback and Collection tabs separate the main experiences. Paperback can request up to nine tracks from the iTunes US catalogue using mood-based queries, deduplication and a two-track-per-artist limit. Generated track metadata can be saved in local storage (up to 50 playlists), reopened and removed. Saved tracks link to YouTube Music search; they are not downloaded audio or provider-native playlists. CI syntax and element-ID checks are configured; browser and external API verification remain pending.
+
+## Multi-atmosphere recommendations
+Paperback uses normalized title and subject metadata, weighted theme vocabulary and an optional secondary mood to diversify catalogue queries. Theme evidence is qualitative, not calibrated confidence. Explicit user mood selection takes precedence. Catalogue previews and full-track discovery are separate from local audio playback. The default catalogue storefront is India. Deployment uses GitHub Pages after successful validation; repository Pages source must be GitHub Actions.
