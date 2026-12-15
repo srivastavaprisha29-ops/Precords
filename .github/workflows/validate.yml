@@ -95,6 +95,12 @@ jobs:
             assert.ok(moods.mixed.secondary);
             assert.equal(moods.fallback.mood,'reflective');
             assert.equal(moods.override.mood,'dark');
+            await page.locator('[data-tab="studio"]').click();
+            await page.locator('#glitter').fill('0.2');
+            assert.equal(await page.locator('#dust').evaluate(el=>el.style.opacity),'0.2');
+            await page.reload();
+            await page.locator('[data-tab="studio"]').click();
+            assert.equal(await page.locator('#dust').evaluate(el=>el.style.opacity),'0.2');
             assert.deepEqual(errors,[]);
           } finally {await browser.close()}
           JS
