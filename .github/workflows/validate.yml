@@ -91,6 +91,10 @@ jobs:
             await page.locator('#catalogResults').getByRole('heading',{name:'Test Song'}).waitFor();
             assert.equal(await page.locator('#catalogResults article').count(),1);
             assert.equal(await page.locator('#catalogResults').getByRole('button',{name:'Find full track'}).count(),1);
+            const moods=await page.evaluate(()=>({mixed:rankMood(['fantasy','romance'],'','Test'),fallback:rankMood(['unclassified'],'','Unknown'),override:rankMood(['fantasy'],'dark','Test')}));
+            assert.ok(moods.mixed.secondary);
+            assert.equal(moods.fallback.mood,'reflective');
+            assert.equal(moods.override.mood,'dark');
             assert.deepEqual(errors,[]);
           } finally {await browser.close()}
           JS
