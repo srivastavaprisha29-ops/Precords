@@ -31,3 +31,10 @@ jobs:
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify deployed application
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --location --retry 8 --retry-delay 5 "$SITE_URL" -o /tmp/precords-live.html
+          grep -q 'id="browseMusic"' /tmp/precords-live.html
+          grep -q 'id="savedPlaylists"' /tmp/precords-live.html
