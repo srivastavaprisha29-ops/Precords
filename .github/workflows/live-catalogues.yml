@@ -1,0 +1,26 @@
+name: Live catalogue verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/live-catalogues.yml
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify Open Library and iTunes responses
+        run: |
+          curl -fsSL --retry 2 --max-time 30 -A 'PRecords release verification' 'https://openlibrary.org/search.json?q=pride+and+prejudice&limit=3' -o /tmp/books.json
+          curl -fsSL --retry 2 --max-time 30 'https://itunes.apple.com/search?term=classical&entity=song&limit=5&country=IN' -o /tmp/music.json
+          python - <<'PY'
+          import json
+          books=json.load(open('/tmp/books.json'))['docs']
+          tracks=json.load(open('/tmp/music.json'))['results']
+          assert any(b.get('title') for b in books), 'No usable book results'
+          assert any(t.get('trackId') and t.get('trackName') and t.get('artistName') for t in tracks), 'No usable track results'
+          print('Both live catalogue response contracts passed')
+          PY
