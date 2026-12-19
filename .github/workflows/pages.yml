@@ -29,6 +29,7 @@ jobs:
           cp index.html public/
       - name: Configure public browser search credential
         env:
+          PUBLIC_OAUTH_CLIENT: ${{ vars.PRECORDS_OAUTH_CLIENT }}
           PUBLIC_YOUTUBE_KEY: ${{ vars.PRECORDS_YOUTUBE_KEY }}
         run: |
           python3 - <<'PY'
@@ -40,6 +41,12 @@ jobs:
                   raise SystemExit("Invalid public YouTube key format")
               p = Path("public/index.html")
               p.write_text(p.read_text().replace("__PRECORDS_PUBLIC_YOUTUBE_KEY__", key))
+          client = os.environ.get('PUBLIC_OAUTH_CLIENT', '')
+          if client:
+              if not re.fullmatch(r'[A-Za-z0-9_-]+\.apps\.googleusercontent\.com', client):
+                  raise SystemExit('Invalid OAuth client ID')
+              p = Path('public/index.html')
+              p.write_text(p.read_text().replace('__PRECORDS_OAUTH_CLIENT__', client))
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
