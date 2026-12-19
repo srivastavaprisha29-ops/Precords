@@ -27,6 +27,20 @@ jobs:
       - run: |
           mkdir -p public
           cp index.html public/
+      - name: Configure public browser search credential
+        env:
+          PUBLIC_YOUTUBE_KEY: ${{ vars.PRECORDS_YOUTUBE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          key = os.environ.get("PUBLIC_YOUTUBE_KEY", "")
+          if key:
+              if not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", key):
+                  raise SystemExit("Invalid public YouTube key format")
+              p = Path("public/index.html")
+              p.write_text(p.read_text().replace("__PRECORDS_PUBLIC_YOUTUBE_KEY__", key))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
