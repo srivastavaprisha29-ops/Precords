@@ -60,3 +60,16 @@ jobs:
           curl --fail --location --retry 8 --retry-delay 5 "$SITE_URL" -o /tmp/precords-live.html
           grep -q 'id="browseMusic"' /tmp/precords-live.html
           grep -q 'id="savedPlaylists"' /tmp/precords-live.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('/tmp/precords-live.html').read_text()
+          for marker in ['id="songSuggestions"', 'id="connectYT"', 'id="personalTracks"']:
+              assert marker in html, 'Missing production feature: ' + marker
+          search = bool(re.search(r"const sharedSearchKey='(?!__PRECORDS_)[A-Za-z0-9_-]{20,100}'", html))
+          oauth = bool(re.search(r"const oauthClient='[A-Za-z0-9_-]+\.apps\.googleusercontent\.com'", html))
+          print('Full-song search credential configured:', search)
+          print('OAuth client configured:', oauth)
+          if not search or not oauth:
+              print('::warning::Music integration is not fully activated; production acceptance remains pending.')
+          PY
